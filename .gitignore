@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Qt Creator & qmake derleme artıkları
+*.pro.user*
+build/
+build-*/
+*.o
+*.app
+moc_*
+ui_*
+qrc_*
+Makefile*
+.qmake.stash
