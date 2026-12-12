@@ -10,12 +10,18 @@ CONFIG += c++17
 
 SOURCES += \
     canvaswidget.cpp \
+    errorchartwidget.cpp \
     main.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    mlpnet.cpp \
+    singlelayernet.cpp
 
 HEADERS += \
     canvaswidget.h \
-    mainwindow.h
+    errorchartwidget.h \
+    mainwindow.h \
+    mlpnet.h \
+    singlelayernet.h
 
 FORMS += \
     mainwindow.ui

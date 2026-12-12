@@ -3,6 +3,7 @@
 
 #include <QWidget>
 #include <vector>
+#include <QImage>
 
 
 struct Sample {
@@ -18,8 +19,12 @@ class CanvasWidget : public QWidget {
 public:
     explicit CanvasWidget(QWidget *parent = nullptr);
 
+    void setRegressionCurve(const std::vector<QPointF>& points);
+
     void setCurrentClass(int classIndex);
     void clearSamples();
+    void setDecisionMap(const QImage &img);
+    QColor regionColorForClass(int label) const;
     const std::vector<Sample>& getSamples() const { return m_samples; }
 
 signals:
@@ -31,9 +36,11 @@ protected:
     void mousePressEvent(QMouseEvent *event) override;
 
 private:
+    std::vector<QPointF> m_regressionCurve;
     std::vector<Sample> m_samples;
     int m_currentClass = 0;
 
+    QImage m_decisionMap;
     QColor colorForClass(int label) const;
 };
 

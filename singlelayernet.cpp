@@ -170,14 +170,14 @@ std::vector<double> SingleLayerNet::trainRegression(
             double x1_norm = (s.x1 - m_mean[0]) / m_std[0];
             double x2_norm = (s.x2 - m_mean[1]) / m_std[1]; // Hedef (d)
 
-            // İleri besleme (Doğrusal aktivasyon: tanh yok!)
-            double y = m_regW * x1_norm + m_regB;
+            // İleri besleme
+            double y = m_regW * x1_norm + m_regB; //y = wx + b
 
-            // Hata ve türev (linear türevi = 1 olduğu için delta = err)
+            // Hata ve türev (linear türevi = 1 olduğu için delta = err)(aktivayon fonks. yok y=net)
             double err = x2_norm - y;
             totalError += 0.5 * err * err;
 
-            // Eğitimi yapan ağırlık güncelleme satırları
+            //  ağırlık güncelleme
             m_regW += learningRate * err * x1_norm;
             m_regB += learningRate * err;
         }

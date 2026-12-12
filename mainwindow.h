@@ -1,6 +1,9 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include "singlelayernet.h"
+#include "mlpnet.h"
+
 #include <QMainWindow>
 
 QT_BEGIN_NAMESPACE
@@ -19,5 +22,7 @@ public:
 
 private:
     Ui::MainWindow *ui;
+    SingleLayerNet m_singleNet;
+    MLPNet m_mlpNet;
 };
 #endif // MAINWINDOW_H

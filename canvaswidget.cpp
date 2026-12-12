@@ -2,6 +2,26 @@
 #include <QPainter>
 #include <QMouseEvent>
 
+void CanvasWidget::setRegressionCurve(const std::vector<QPointF>& points) {
+    m_decisionMap = QImage(); // Sınıflandırma arka planını temizle
+    m_regressionCurve = points;
+    update();
+}
+
+void CanvasWidget::setDecisionMap(const QImage &img) {
+    m_decisionMap = img;
+    m_regressionCurve.clear();
+    update();
+}
+
+QColor CanvasWidget::regionColorForClass(int label) const {
+    QColor base = colorForClass(label);
+
+    int r = (base.red()   + 255 * 3) / 4;
+    int g = (base.green() + 255 * 3) / 4;
+    int b = (base.blue()  + 255 * 3) / 4;
+    return QColor(r, g, b);
+}
 CanvasWidget::CanvasWidget(QWidget *parent)
     : QWidget(parent)
 {
@@ -15,6 +35,8 @@ void CanvasWidget::setCurrentClass(int classIndex) {
 
 void CanvasWidget::clearSamples() {
     m_samples.clear();
+    m_decisionMap = QImage();
+    m_regressionCurve.clear();
     update(); // paintEvent'i tekrar tetikler
     emit sampleAdded(0);
 }
@@ -55,6 +77,9 @@ void CanvasWidget::paintEvent(QPaintEvent * /*event*/) {
 
     // 1. Beyaz arka plan
     painter.fillRect(rect(), Qt::white);
+    if (!m_decisionMap.isNull()) {
+        painter.drawImage(0, 0, m_decisionMap);
+    }
 
     // 2. Merkez X ve Y eksenleri
     int cx = width() / 2;
@@ -71,5 +96,17 @@ void CanvasWidget::paintEvent(QPaintEvent * /*event*/) {
         painter.setPen(QPen(colorForClass(s.label), 3));
         painter.drawLine(px - 5, py, px + 5, py);
         painter.drawLine(px, py - 5, px, py + 5);
+    }
+
+    // 4. Regresyon doğrusu / eğrisi varsa çiz
+    if (m_regressionCurve.size() >= 2) {
+        painter.setPen(QPen(QColor(0, 150, 0), 3)); // Koyu yeşil çizgi
+        for (size_t i = 1; i < m_regressionCurve.size(); ++i) {
+            int xA = static_cast<int>(m_regressionCurve[i - 1].x()) + cx;
+            int yA = cy - static_cast<int>(m_regressionCurve[i - 1].y());
+            int xB = static_cast<int>(m_regressionCurve[i].x()) + cx;
+            int yB = cy - static_cast<int>(m_regressionCurve[i].y());
+            painter.drawLine(xA, yA, xB, yB);
+        }
     }
 }
